@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Totong Apparel: Getting You Cozy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Minimal CSS simulation for structure and variables, assuming a warm/casual theme */
+        :root {
+            --primary: #f29339; /* Warm Orange/Brown for brand accent */
+            --secondary: #6c757d;
+            --success-color: #38c172; /* Green for success/price */
+            --danger-color: #e3342f;
+            --light-bg: #ffffff;
+            --dark-bg: #f8f8f8; /* Light background for a cozy feel */
+            --text-color: #343a40;
+            --muted: #8c8c8c;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .main-header {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header-content p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--primary);
+        }
+        .services-section {
+            padding: 3rem 0;
+        }
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--muted);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .service-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon-container {
+            margin-bottom: 1rem;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--light-bg);
+        }
+        .service-icon-container svg {
+            width: 30px;
+            height: 30px;
+        }
+        .service-card h3 {
+            color: var(--text-color);
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+        }
+        .service-card p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+        .service-details {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .service-details:hover {
+            color: #d87d30;
+        }
+
+        /* Toast Notification Styles */
+        #notification-toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: var(--primary);
+            color: var(--light-bg);
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+            box-shadow: 0 6px 20px 0 rgba(0,0,0,0.19);
+        }
+        #notification-toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 3.5s;
+        }
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>TOTONG APPAREL</h1>
+            <p>A Taste of Home. Comfort & Style, Made for You.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+        <a href="/collection">The Collection</a>
+        <a href="/sizing">Sizing Guide</a>
+        <a href="/contact" class="active-link">Contact</a>
+                 <a href="/services" class="active-link">Customer Services</a>
+                <a href="/about">About</a>
+
+
+                </div>
+        </nav>
+    </div>
+
+    <section class="services-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Making Sure It Fits Just Right 🥰</h2>
+          <p class="section-description">From personalized sizing to hassle-free returns, we offer services designed for your comfort and peace of mind.</p>
+        </div>
+
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M5 7l.46-1.52A2 2 0 0 1 7.32 4h9.36a2 2 0 0 1 1.86 1.48L19 7"></path>
+                    <path d="M5 17l.46 1.52A2 2 0 0 0 7.32 20h9.36a2 2 0 0 0 1.86-1.48L19 17"></path>
+                </svg>
+            </div>
+            <h3>Personal Sizing Consultation</h3>
+            <p>Don't know your fit? Get one-on-one help to accurately measure and find the perfect Totong size for guaranteed comfort.</p>
+            <a onclick="showServiceDetails('Personal Sizing Consultation')" class="service-details">Start Sizing Guide →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <polyline points="23 20 23 14 17 14"></polyline>
+                    <path d="M23 10c0-6.08-4.92-11-11-11S1 3.92 1 10"></path>
+                    <path d="M1 14c0 6.08 4.92 11 11 11s11-4.92 11-11"></path>
+                </svg>
+            </div>
+            <h3>Hassle-Free Returns & Exchange</h3>
+            <p>If it's not the right fit, we make it easy to return or exchange your items within 30 days for another size or style.</p>
+            <a onclick="showServiceDetails('Hassle-Free Returns & Exchange')" class="service-details">View Policy →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L9.5 5.5l-3 4-2 3.5 1 5 4 1 4-2 5-1-1-5-3-2z"></path>
+                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                </svg>
+            </div>
+            <h3>Customization & Repair Service</h3>
+            <p>Basic alterations (hemming, tailoring) and minor repair services for Totong items to ensure longevity and perfect fit.</p>
+            <a onclick="showServiceDetails('Customization & Repair Service')" class="service-details">Inquire Now →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13"></rect>
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+            </div>
+            <h3>Local Delivery & Pickup Options</h3>
+            <p>Fast delivery within Metro Manila/Cebu, and convenient pickup points for customers who prefer to collect their orders.</p>
+            <a onclick="showServiceDetails('Local Delivery & Pickup Options')" class="service-details">See Delivery Zones →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                    <rect x="1" y="3" width="22" height="5"></rect>
+                    <line x1="12" y1="3" x2="12" y2="21"></line>
+                    <path d="M19 12h-6c-1.1 0-2-.9-2-2V5"></path>
+                    <path d="M5 12h6c1.1 0 2-.9 2-2V5"></path>
+                </svg>
+            </div>
+            <h3>Gift Wrapping & Personal Notes</h3>
+            <p>Sending a cozy gift? We offer premium gift wrapping and can include a handwritten note for that extra personal touch.</p>
+            <a onclick="showServiceDetails('Gift Wrapping & Personal Notes')" class="service-details">Add to Cart Options →</a>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                    <circle cx="12" cy="5" r="2"></circle>
+                    <path d="M12 7v4"></path>
+                    <path d="M12 21v-4"></path>
+                    <line x1="17" y1="14" x2="17" y2="17"></line>
+                    <line x1="7" y1="14" x2="7" y2="17"></line>
+                </svg>
+            </div>
+            <h3>Totong Loyalty Program</h3>
+            <p>Join the family! Earn points, receive exclusive discounts, and get early access to new cozy releases as a valued member.</p>
+            <a onclick="showServiceDetails('Totong Loyalty Program')" class="service-details">Enroll Today →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <div id="notification-toast"></div>
+
+    <script>
+        // AUTH UI Management function (kept for context, assuming the original site uses it)
+        function updateAuthUI() {
+            const authButtonsContainer = document.getElementById('auth-buttons');
+            authButtonsContainer.innerHTML = `
+                <button onclick="alert('Login functionality goes here!')" class="login">
+                    Log In
+                </button>
+                <button onclick="alert('Signup functionality goes here!')" class="signup">
+                    Sign Up
+                </button>
+            `;
+        }
+        window.onload = updateAuthUI;
+
+
+        function showServiceDetails(serviceName) {
+            const toast = document.getElementById('notification-toast');
+
+            // Update content for the Totong brand
+            toast.textContent = `For details on **${serviceName}**, check our FAQ or chat with our support team. We're here to help!`;
+
+            // Show the toast
+            toast.classList.add('show');
+
+            // Hide the toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>

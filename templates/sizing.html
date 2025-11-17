@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sizing Guide - Totong Apparel: Get Your Cozy Fit</title>
+    <style>
+        :root {
+            --primary: #f29339; /* Warm Orange/Brown for brand accent */
+            --secondary: #6c757d;
+            --success-color: #38c172;
+            --danger-color: #e3342f;
+            --light-bg: #ffffff;
+            --dark-bg: #f8f8f8; /* Light background for a cozy feel */
+            --text-color: #343a40;
+            --muted: #8c8c8c;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        /* --- Header and Nav Styles (Reused) --- */
+        .main-header {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header-content p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--primary);
+        }
+        #auth-buttons button {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        /* --- Sizing Guide Specific Styles --- */
+        .sizing-section {
+            padding: 2rem 0;
+        }
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Tabs for different categories (Tops, Bottoms) */
+        .tab-menu {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--muted);
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: -2px; /* Pulls the border up to overlap the main line */
+        }
+        .tab-content {
+            display: none;
+            padding: 1.5rem 0;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Sizing Table Styles */
+        .sizing-table-wrapper {
+            overflow-x: auto; /* Allows horizontal scrolling on small screens */
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        .sizing-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Ensure table is readable on mobile */
+        }
+        .sizing-table th, .sizing-table td {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .sizing-table thead {
+            background-color: var(--primary);
+            color: var(--light-bg);
+        }
+        .sizing-table thead th {
+            font-weight: 700;
+            border-color: var(--primary); /* Match border to header color */
+        }
+        .sizing-table tbody tr:nth-child(even) {
+            background-color: var(--dark-bg);
+        }
+        .sizing-table .size-column {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .sizing-table .fit-tip {
+            font-style: italic;
+            font-size: 0.9rem;
+            text-align: left;
+            padding-left: 1.5rem;
+            color: var(--text-color);
+        }
+
+        /* Measurement Guide */
+        .measurement-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .guide-step {
+            background-color: var(--card-bg);
+            border-left: 5px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .guide-step h3 {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .guide-step h3 span {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .tab-menu {
+                flex-wrap: wrap;
+            }
+            .tab-button {
+                padding: 0.75rem 1rem;
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>TOTONG APPAREL</h1>
+            <p>A Taste of Home. Comfort & Style, Made for You.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+               <a href="/">Home</a>
+       <a href="/collection" class="active-link">The Collection</a>
+         <a href="/sizingGuide" class="active-link">Sizing Guide</a>
+        <a href="/contact" class="active-link">Contact</a>
+                 <a href="/services" class="active-link">Customer Services</a>
+                <a href="/about">About</a>
+            </div>
+        </nav>
+    </div>
+
+    <section class="sizing-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title">Find Your Perfect Cozy Fit 👚</h2>
+          <p class="section-description">
+            Getting the right size is key to comfort! Our apparel runs slightly oversized for a relaxed, authentic 'pambahay' feel. Use the tables and guide below. All measurements are in **Inches (in)**.
+          </p>
+        </div>
+
+        <div class="tab-menu">
+            <button class="tab-button active" onclick="openTab(event, 'Tops')">Tops (Tees, Hoodies, Crewnecks)</button>
+            <button class="tab-button" onclick="openTab(event, 'Bottoms')">Bottoms (Joggers, Shorts)</button>
+        </div>
+
+        <div id="Tops" class="tab-content active">
+            <div class="sizing-table-wrapper">
+                <table class="sizing-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Chest Width (W)</th>
+                            <th>Body Length (L)</th>
+                            <th>Shoulder/Fit Tip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="size-column">S</td>
+                            <td>20.5 in</td>
+                            <td>27.0 in</td>
+                            <td class="fit-tip">A standard, slightly loose fit. Best for smaller frames.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">M</td>
+                            <td>22.5 in</td>
+                            <td>28.0 in</td>
+                            <td class="fit-tip">Our most popular relaxed fit. Provides natural drape.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">L</td>
+                            <td>24.5 in</td>
+                            <td>29.0 in</td>
+                            <td class="fit-tip">Comfortably loose. Offers ample room for layering (hoodies/jackets).</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">XL</td>
+                            <td>26.5 in</td>
+                            <td>30.0 in</td>
+                            <td class="fit-tip">Oversized and roomy. Ideal for maximum comfort and streetwear aesthetic.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">2XL</td>
+                            <td>28.5 in</td>
+                            <td>31.0 in</td>
+                            <td class="fit-tip">Maximum oversized fit. Perfect for that extra cozy feeling.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="Bottoms" class="tab-content">
+            <div class="sizing-table-wrapper">
+                <table class="sizing-table">
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Waist (Relaxed/Stretched)</th>
+                            <th>Inseam (I)</th>
+                            <th>Fit Tip</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="size-column">S</td>
+                            <td>28 in / 34 in</td>
+                            <td>27.0 in</td>
+                            <td class="fit-tip">Fits waist sizes 28-30. Tapered for a slim look.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">M</td>
+                            <td>30 in / 36 in</td>
+                            <td>28.0 in</td>
+                            <td class="fit-tip">Fits waist sizes 30-32. Standard relaxed jogger fit.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">L</td>
+                            <td>32 in / 38 in</td>
+                            <td>29.0 in</td>
+                            <td class="fit-tip">Fits waist sizes 32-34. Provides extra thigh room.</td>
+                        </tr>
+                        <tr>
+                            <td class="size-column">XL</td>
+                            <td>34 in / 40 in</td>
+                            <td>30.0 in</td>
+                            <td class="fit-tip">Fits waist sizes 34-36. Full lounge-wear comfort.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h2 class="section-title" style="text-align: left; border-bottom: 2px solid var(--primary); padding-bottom: 0.5rem; margin-top: 3rem;">How to Measure Yourself 📐</h2>
+
+        <div class="measurement-guide-grid">
+            <div class="guide-step">
+                <h3><span>1.</span> Chest Width (W)</h3>
+                <p>Measure across the fullest part of your chest, just below the underarms. Compare this measurement to the **Chest Width** column. For the best result, measure a shirt you already own that fits well, laying it flat.</p>
+            </div>
+            <div class="guide-step">
+                <h3><span>2.</span> Body Length (L)</h3>
+                <p>Measure from the highest point of your shoulder (near the neck) straight down to the bottom hem of the shirt. This determines how long the garment will hang.</p>
+            </div>
+            <div class="guide-step">
+                <h3><span>3.</span> Waist</h3>
+                <p>Measure around your natural waistline (where you normally wear your pants). Our waist measurements are given for both **Relaxed** (elastic not stretched) and **Stretched** (maximum comfort).</p>
+            </div>
+            <div class="guide-step">
+                <h3><span>4.</span> Inseam (I)</h3>
+                <p>Measure the length from the crotch seam down to the bottom of the pant leg. This is crucial for joggers and shorts to ensure they aren't too short or long.</p>
+            </div>
+        </div>
+
+        <blockquote style="margin-top: 3rem; background-color: #ffe8cc; padding: 1.5rem; border-left: 5px solid var(--primary); color: var(--text-color); border-radius: 4px;">
+            <p><strong>Totong Tip:</strong> If your measurements fall between two sizes, always choose the **larger size** for that signature oversized and comfortable fit Totong Apparel is known for!</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Function to handle the tab switching (Tops/Bottoms)
+            window.openTab = function(evt, tabName) {
+                var i, tabcontent, tabbuttons;
+
+                // Hide all tab content
+                tabcontent = document.getElementsByClassName("tab-content");
+                for (i = 0; i < tabcontent.length; i++) {
+                    tabcontent[i].style.display = "none";
+                }
+
+                // Remove the "active" class from all tab buttons
+                tabbuttons = document.getElementsByClassName("tab-button");
+                for (i = 0; i < tabbuttons.length; i++) {
+                    tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+                }
+
+                // Show the current tab, and add an "active" class to the button that opened the tab
+                document.getElementById(tabName).style.display = "block";
+                evt.currentTarget.className += " active";
+            }
+
+            // Ensure the initial tab state is correct on load
+            document.getElementById('Tops').style.display = "block";
+        });
+
+
+        // Placeholder for Auth UI update and general page initialization
+        window.onload = function() {
+            // Check if auth-buttons element exists (it should, from the HTML above)
+            const authButtons = document.getElementById('auth-buttons');
+            if (authButtons) {
+                 // Simulate logged out state and use simple alerts for interaction
+                authButtons.innerHTML = `
+                    <button onclick="alert('Simulated: Opening Log In Modal.')" style="background-color: var(--secondary); color: var(--light-bg); border: none; padding: 0.5rem 1rem; cursor: pointer; margin-left: 0.5rem; border-radius: 4px;">Log In</button>
+                    <button onclick="alert('Simulated: Opening Sign Up Modal.')" style="background-color: var(--primary); color: var(--light-bg); border: none; padding: 0.5rem 1rem; cursor: pointer; margin-left: 0.5rem; border-radius: 4px;">Sign Up</button>
+                `;
+            }
+
+            // You can add alerts here to confirm the links are working when this page loads:
+            // alert("Sizing Guide Page Loaded Successfully!");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Totong Apparel: A Taste of Home</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Minimal CSS simulation for structure and variables, assuming a warm/casual theme */
+        :root {
+            --primary: #f29339; /* Warm Orange/Brown for brand accent */
+            --secondary: #6c757d;
+            --success-color: #38c172; /* Green for success/price */
+            --danger-color: #e3342f;
+            --light-bg: #ffffff;
+            --dark-bg: #f8f8f8; /* Light background for a cozy feel */
+            --text-color: #343a40;
+            --muted: #8c8c8c;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .main-header {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header-content p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--primary);
+        }
+        .about-section {
+            padding: 3rem 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .about-grid {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        .about-image {
+            flex: 1;
+            min-width: 0;
+        }
+        .about-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .about-content {
+            flex: 1.5;
+        }
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin-top: 0;
+        }
+        .about-content p {
+            line-height: 1.6;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+        .about-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 2rem;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .value-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .value-icon {
+            padding: 10px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: var(--light-bg);
+            flex-shrink: 0;
+        }
+        .value-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        .value-content h4 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        .value-content p {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        @media (max-width: 768px) {
+            .about-grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>TOTONG APPAREL</h1>
+            <p>A Taste of Home. Comfort & Style, Made for You.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+        <a href="/collection">The Collection</a>
+        <a href="/sizing">Sizing Guide</a>
+        <a href="/contact" class="active-link">Contact</a>
+                 <a href="/services" class="active-link">Customer Services</a>
+                <a href="/about">About</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+                </div>
+        </nav>
+    </div>
+    <section class="about-section">
+      <div class="container">
+
+        <div class="section-content">
+            <h2 class="section-title">Who We Are: Your Comfort Crew 🤗</h2>
+
+            <div class="about-grid">
+              <div class="about-image">
+                  <img src="../static/image/cozy.jpg" height="836" width="8024" alt="Models wearing cozy Totong Apparel"/></div>
+
+
+                <div class="about-content">
+                <h3>Our Story: Inspired by Comfort, Built with Love</h3>
+                <p>**Totong Apparel** started in 2022 from a simple Filipino concept: the desire for ultimate, reliable **comfort** that feels like a hug from family. "Totong" is a term of endearment, and we pour that same warmth into every piece of clothing we make.</p>
+                <p>What sets us apart is our dedication to **premium local craftsmanship** and sustainable, buttery-soft fabrics. We don't just sell clothes; we create your next favorite staple—that perfect shirt, that cozy hoodie—designed to stand up to daily life while always feeling like **home**. We guarantee maximum snuggle-factor and quality that lasts.</p>
+              </div>
+            </div>
+
+            <div class="about-values">
+              <div class="value-item">
+                <div class="value-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3.61 1.05-4.5 2.5C10.11 4.05 8.3 3 6.5 3A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.04 3 5.5l7 7Z"></path>
+                  </svg>
+                </div>
+                <div class="value-content">
+                  <h4>Comfort First</h4>
+                  <p>We use only the **softest, high-quality textiles**, ensuring every item feels like an immediate comfort staple.</p>
+                </div>
+              </div>
+
+              <div class="value-item">
+                <div class="value-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21.7C17.3 17 22 13.5 22 8.5 22 4.4 17.5 2 12 2s-10 2.4-10 6.5c0 5 4.7 8.5 10 13.2z"></path>
+                    <circle cx="12" cy="8.5" r="3"></circle>
+                  </svg>
+                </div>
+                <div class="value-content">
+                  <h4>Local Pride & Quality</h4>
+                  <p>Our commitment is to **local sourcing and ethical production**, supporting Filipino craftsmanship and quality.</p>
+                </div>
+              </div>
+
+              <div class="value-item">
+                <div class="value-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <path d="M20 8v6"></path>
+                    <path d="M23 11H17"></path>
+                  </svg>
+                </div>
+                <div class="value-content">
+                  <h4>Genuine Connection</h4>
+                  <p>We aim to build a **family-like community**, offering friendly service and clothes that spark joy and belonging.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</body>
+</html>

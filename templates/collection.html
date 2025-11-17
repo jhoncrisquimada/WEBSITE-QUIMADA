@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totong Apparel: Your Local Comfort Wear</title>
+    <style>
+        :root {
+            --primary: #f29339; /* Warm Orange/Brown for brand accent */
+            --secondary: #6c757d;
+            --success-color: #38c172; /* Green for success/price */
+            --danger-color: #e3342f;
+            --light-bg: #ffffff;
+            --dark-bg: #f8f8f8; /* Light background for a cozy feel */
+            --text-color: #343a40;
+            --muted: #8c8c8c;
+            --border-color: #dee2e6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .main-header {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .header-content p {
+            margin: 0.5rem 0 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--primary);
+        }
+        #auth-buttons button {
+            background-color: var(--primary);
+            color: var(--light-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        #auth-buttons button:hover {
+            background-color: #d87d30;
+        }
+        main {
+            display: flex;
+            gap: 20px;
+            padding-top: 2rem;
+        }
+        .product-catalogue {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-catalogue h2 {
+            grid-column: 1 / -1; /* Make the heading span all columns */
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            font-size: 2rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .product-card h3 {
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+        .product-card p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--success-color);
+        }
+        .add-to-cart {
+            background-color: var(--success-color);
+            color: var(--light-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .add-to-cart:hover {
+             background-color: #2b9e59;
+        }
+        aside#cart {
+            flex: 1;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            max-height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        aside#cart h2 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        .remove-item {
+            background-color: var(--danger-color);
+            color: var(--light-bg);
+            border: none;
+            width: 25px;
+            height: 25px;
+            line-height: 1;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.2s;
+        }
+        .remove-item:hover {
+            background-color: #b82d2d;
+        }
+        .border-t {
+            border-top: 2px solid var(--border-color);
+            padding-top: 1rem;
+        }
+        .border-t p {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .buy-now-button {
+            width: 100%;
+            background-color: var(--primary);
+            color: var(--light-bg);
+            border: none;
+            padding: 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .buy-now-button:hover {
+             background-color: #d87d30;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 25px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        .modal-content h2, .modal-content h3 {
+            color: var(--primary);
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-weight: bold;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .modal-actions button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .modal-actions .primary {
+            background-color: var(--primary);
+            color: var(--light-bg);
+        }
+        .modal-actions button:not(.primary) {
+            background-color: var(--secondary);
+            color: var(--light-bg);
+        }
+
+        #productDetailsModal img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            main {
+                flex-direction: column;
+            }
+            aside#cart {
+                position: static;
+                order: -1; /* Place cart above the products on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>TOTONG APPAREL</h1>
+            <p>A Taste of Home. Comfort & Style, Made for You.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+        <a href="/collection">The Collection</a>
+        <a href="/sizing">Sizing Guide</a>
+        <a href="/contact" class="active-link">Contact</a>
+                 <a href="/services" class="active-link">Customer Services</a>
+                <a href="/about">About</a>
+            </div>
+
+        </nav>
+    </div>
+
+    <main id="home" class="container">
+
+       <section class="product-catalogue">
+            <h2>The Baggy & Oversized Collection 💥</h2>
+
+            <div class="product-card" data-id="baggy-denim" data-name="The OG Baggy Denim" data-price="2299" data-desc="Ultra-relaxed, wide-leg denim. Classic 90s fit for a perfect street look." onclick="openProductDetails(this)">
+
+                <img src="../static/image/denim.jpg" height="1000" width="872"/>
+                <h3>The OG Baggy Denim</h3>
+                <p>₱2,299</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('baggy-denim', 'The OG Baggy Denim', 2299)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="oversized-tee" data-name="Heavy Oversized Tee" data-price="999" data-desc="Thick, boxy, and dropped shoulder. Essential for the oversized aesthetic." onclick="openProductDetails(this)">
+
+                <img src="../static/image/tee.jpg" height="1000" width="1000"/>
+                <h3>Heavy Oversized Tee</h3>
+                <p>₱999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('oversized-tee', 'Heavy Oversized Tee', 999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="baggy-jorts" data-name="Distressed Baggy Jorts" data-price="1899" data-desc="Knee-length, wide-cut shorts. Distressed finish for an authentic Y2K vibe." onclick="openProductDetails(this)">
+
+                <img src="../static/image/jorts.jpg" height="1500" width="958"/>
+                <h3>Distressed Baggy Jorts</h3>
+                <p>₱1,899</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('baggy-jorts', 'Distressed Baggy Jorts', 1899)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="oversized-hoodie" data-name="Luxury Drop-Shoulder Hoodie" data-price="2550" data-desc="Super heavyweight fleece with a dramatic drop shoulder. Ultimate cozy streetwear." onclick="openProductDetails(this)">
+
+                <img src="../static/image/die.jpg" height="225" width="225"/>
+                <h3>Luxury Drop-Shoulder Hoodie</h3>
+                <p>₱2,550</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('oversized-hoodie', 'Luxury Drop-Shoulder Hoodie', 2550)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="cargo-pants" data-name="Wide Fit Parachute Cargo" data-price="1999" data-desc="Adjustable waist and ankles. Lightweight nylon fabric for a voluminous silhouette." onclick="openProductDetails(this)">
+
+                <img src="../static/image/cargo.jpg" height="225" width="225"/>
+                <h3>Wide Fit Parachute Cargo</h3>
+                <p>₱1,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('cargo-pants', 'Wide Fit Parachute Cargo', 1999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="graphic-tee" data-name="Oversized Graphic Tee" data-price="1150" data-desc="Vintage wash with a bold back print. Perfect fade for a worn-in, baggy look." onclick="openProductDetails(this)">
+
+                <img src="../static/image/grap.jpg" height="194" width="259"/>
+                <h3>Oversized Graphic Tee</h3>
+                <p>₱1,150</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('graphic-tee', 'Oversized Graphic Tee', 1150)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="crewneck" data-name="Super-Baggy Crewneck" data-price="1799" data-desc="Extra wide and long fit. The ultimate layering piece for warmth and style." onclick="openProductDetails(this)">
+
+
+                <img src="../static/image/neck.jpg" height="1100" width="930"/>
+                <h3>Super-Baggy Crewneck</h3>
+                <p>₱1,799</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('crewneck', 'Super-Baggy Crewneck', 1799)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="bucket-hat" data-name="Washed Canvas Bucket Hat" data-price="750" data-desc="Relaxed fit bucket hat. Essential streetwear accessory." onclick="openProductDetails(this)">
+
+                <img src="../static/image/hat.jpg" height="225" width="225"/>
+                <h3>Washed Bucket Hat</h3>
+                <p>₱750</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('bucket-hat', 'Washed Canvas Bucket Hat', 750)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="skater-tee" data-name="Heavy Skater L/S Shirt" data-price="1250" data-desc="Long sleeve with thick cuffs and neck. Built for the oversized, skater silhouette." onclick="openProductDetails(this)">
+
+                <img src="../static/image/ls.jpg" height="225" width="225"/>
+                <h3>Heavy Skater L/S Shirt</h3>
+                <p>₱1,250</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('skater-tee', 'Heavy Skater L/S Shirt', 1250)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="belt-bag" data-name="Tactical Crossbody Bag" data-price="1050" data-desc="Large capacity sling/belt bag. Perfect for securing essentials while keeping the outfit loose." onclick="openProductDetails(this)">
+
+                <img src="../static/image/bag.jpg" height="2000" width="1500"/>
+                <h3>Tactical Crossbody Bag</h3>
+                <p>₱1,050</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('belt-bag', 'Tactical Crossbody Bag', 1050)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="oversized-flannel" data-name="Brushed Oversized Flannel" data-price="1599" data-desc="Heavy flannel shirt, ideal for wearing open over a tee or layering up." onclick="openProductDetails(this)">
+
+                <img src="../static/image/fannel.jpg" height="275" width="183"/>
+                <h3>Brushed Oversized Flannel</h3>
+                <p>₱1,599</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('oversized-flannel', 'Brushed Oversized Flannel', 1599)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="socks-baggy" data-name="Chunky Crew Socks (3-Pack)" data-price="499" data-desc="Extra thick socks designed to bunch up neatly over the hem of baggy pants." onclick="openProductDetails(this)">
+
+                <img src="../static/image/sossc.jpg" height="225" width="225"/>
+                <h3>Chunky Crew Socks</h3>
+                <p>₱499</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('socks-baggy', 'Chunky Crew Socks (3-Pack)', 499)">Add to Cart</button>
+            </div>
+        </section>
+        <aside id="cart">
+            <h2>Your Totong Basket</h2>
+            <ul id="cart-items">
+                </ul>
+            <div class="border-t">
+                <p>
+                    Cozy Total:
+                    <span>₱<span id="total-price">0</span></span>
+                </p>
+                <button class="buy-now-button" onclick="openCheckoutModal()">Checkout & Ship Cozy Gear</button>
+            </div>
+        </aside>
+        </main>
+
+    <div id="signupModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Sign Up for a Hug</h2>
+            <div class="input-group">
+                <label for="signup-username">Preferred Nickname:</label>
+                <input type="text" id="signup-username">
+            </div>
+            <div class="input-group">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="signup-password">Password:</label>
+                <input type="password" id="signup-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitSignup()" class="primary">Join the Family</button>
+                <button onclick="closeSignupModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Welcome Home, Totong</h2>
+            <div class="input-group">
+                <label for="login-username">Username/Email:</label>
+                <input type="text" id="login-username">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitLogin()" class="primary">Log In</button>
+                <button onclick="closeLoginModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Home Delivery Details</h2>
+            <form id="checkoutForm">
+                <h3 style="margin-top: 1rem; color: var(--primary); font-size: 1.25rem;">Delivery Information</h3>
+                <div class="input-group">
+                    <label for="shipping-name">Full Name:</label>
+                    <input type="text" id="shipping-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-address">Shipping Address:</label>
+                    <input type="text" id="shipping-address" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-contact">Contact Number:</label>
+                    <input type="tel" id="shipping-contact" required pattern="[0-9]+">
+                </div>
+
+                <h3 style="margin-top: 1.5rem; color: var(--primary); font-size: 1.25rem;">Payment Method</h3>
+                <div class="input-group">
+                    <label for="payment-method">Method:</label>
+                    <select id="payment-method" required>
+                        <option value="">Select a method</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash/Maya</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="modal-actions">
+                <button onclick="closeCheckoutModal()">Cancel</button>
+                <button class="primary" onclick="submitCheckout()">Place Cozy Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productDetailsModal" class="modal-overlay">
+        <div class="modal-content">
+            <img id="product-detail-img" src="" alt="Product Image">
+            <h3 id="product-detail-name">Product Name</h3>
+            <p style="color: var(--success-color);">₱<span id="product-detail-price">0</span></p>
+            <p id="product-description" style="font-style: italic;"></p>
+            <div class="modal-actions" style="justify-content: space-between;">
+                <button id="detail-add-to-cart" class="primary" style="margin: 0; background-color: var(--success-color); color: var(--text-color); width: 60%;" onclick="closeProductDetailsModal()">Add to Basket & Close</button>
+                <button onclick="closeProductDetailsModal()" style="margin: 0; width: 30%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Message</h3>
+            <p id="modalBody"></p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button onclick="closeMessageModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global State Variables
+        let cart = [];
+        let currentUser = null; // Simulates user data being registered
+        let isLoggedIn = false;
+
+        // --- Utility Functions for Modals ---
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showMessage(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            // Use regex to replace **text** with <strong>text</strong> for bolding in the message body
+            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            showModal('messageModal');
+        }
+
+        function closeMessageModal() {
+            closeModal('messageModal');
+        }
+
+        // --- AUTH UI Management ---
+        function updateAuthUI() {
+            const authButtonsContainer = document.getElementById('auth-buttons');
+            authButtonsContainer.innerHTML = '';
+
+            if (isLoggedIn && currentUser) {
+                const welcomeSpan = document.createElement('span');
+                welcomeSpan.textContent = `Welcome, ${currentUser.username}!`;
+                welcomeSpan.style.color = 'var(--primary)';
+                welcomeSpan.style.marginRight = '1rem';
+                welcomeSpan.style.fontWeight = 'bold';
+
+                const logoutButton = document.createElement('button');
+                logoutButton.textContent = 'Log Out';
+                logoutButton.className = 'logout-button';
+                logoutButton.onclick = logout;
+
+                authButtonsContainer.appendChild(welcomeSpan);
+                authButtonsContainer.appendChild(logoutButton);
+            } else {
+                authButtonsContainer.innerHTML = `
+                    <button onclick="openLoginModal()" class="login">
+                        Log In
+                    </button>
+                    <button onclick="openSignupModal()" class="signup">
+                        Sign Up
+                    </button>
+                `;
+            }
+        }
+
+        // --- SIGN UP MODAL FUNCTIONS ---
+        function openSignupModal() {
+            if (currentUser) {
+                showMessage('Account Exists', 'A simulated account is already registered. Please log in.');
+                return;
+            }
+            document.getElementById('signup-username').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            showModal('signupModal');
+        }
+
+        function closeSignupModal() {
+            closeModal('signupModal');
+        }
+
+        function submitSignup() {
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (!username || !email || !password) {
+                showMessage('Signup Error', 'Please fill out all fields.');
+                return;
+            }
+
+            // Simulate account registration
+            currentUser = { username: username, email: email, password: password };
+
+            showMessage('Welcome to the Family! 🎉', `Account for **${username}** created! Log in to start shopping.`);
+            closeSignupModal();
+        }
+
+        // --- LOG IN MODAL FUNCTIONS ---
+        function openLoginModal() {
+            if (!currentUser) {
+                showMessage('Login Blocked', 'No account has been registered yet. Please **Sign Up** first!');
+                return;
+            }
+
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showModal('loginModal');
+        }
+
+        function closeLoginModal() {
+            closeModal('loginModal');
+        }
+
+        function submitLogin() {
+            const inputUsername = document.getElementById('login-username').value.trim();
+            const inputPassword = document.getElementById('login-password').value;
+
+            if (!inputUsername || !inputPassword) {
+                showMessage('Login Error', 'Please enter your credentials.');
+                return;
+            }
+
+            if (currentUser &&
+                (inputUsername === currentUser.username || inputUsername === currentUser.email) &&
+                inputPassword === currentUser.password) {
+
+                isLoggedIn = true;
+                showMessage('Login Successful! 🥳', `Welcome back, ${currentUser.username}! Get cozy.`);
+                closeLoginModal();
+                updateAuthUI();
+            } else {
+                 showMessage('Login Failed', 'Invalid username/email or password. Please try again.');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            showMessage('See You Later!', `Goodbye, ${currentUser.username}. You are now logged out.`);
+            currentUser = null; // Clear simulated user data
+            updateAuthUI();
+        }
+
+        // --- PRODUCT DETAILS MODAL FUNCTIONS ---
+        function openProductDetails(productCard) {
+            const id = productCard.getAttribute('data-id');
+            const name = productCard.getAttribute('data-name');
+            const price = parseInt(productCard.getAttribute('data-price'));
+            const desc = productCard.getAttribute('data-desc');
+            const img_src = productCard.querySelector('img').src;
+
+            document.getElementById('product-detail-img').src = img_src;
+            document.getElementById('product-detail-name').textContent = name;
+            document.getElementById('product-detail-price').textContent = price.toLocaleString();
+            document.getElementById('product-description').textContent = desc;
+
+            const detailButton = document.getElementById('detail-add-to-cart');
+            detailButton.onclick = function() {
+                addToCart(id, name, price);
+                // The modal is closed within the button's explicit action
+            };
+
+            showModal('productDetailsModal');
+        }
+
+        function closeProductDetailsModal() {
+            closeModal('productDetailsModal');
+        }
+
+        // --- CHECKOUT MODAL FUNCTIONS ---
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showMessage('Checkout Blocked', 'Your basket is empty! Fill it up with cozy items first.');
+                return;
+            }
+
+            // Force login before checkout
+            if (!isLoggedIn) {
+                 showMessage('Checkout Blocked', 'Please **Log In** first to proceed with your order and shipping details.');
+                 return;
+            }
+
+            document.getElementById('checkoutForm').reset();
+            showModal('checkoutModal');
+        }
+
+        function closeCheckoutModal() {
+            closeModal('checkoutModal');
+        }
+
+        function submitCheckout() {
+            const name = document.getElementById('shipping-name').value.trim();
+            const address = document.getElementById('shipping-address').value.trim();
+            const contact = document.getElementById('shipping-contact').value.trim();
+            const payment = document.getElementById('payment-method').value;
+
+            if (!name || !address || !contact || !payment) {
+                showMessage('Checkout Error', 'Please fill in all delivery and payment fields.');
+                return;
+            }
+
+            const finalTotal = document.getElementById('total-price').textContent;
+
+            showMessage(
+                'Order Placed! Time to Get Cozy! 🎉',
+                `Total: ₱${finalTotal}\nDelivery to: **${name}** at ${address}\nPayment: **${payment.toUpperCase()}**\nYour Totong gear is on the way!`
+            );
+
+            // Clear the cart after successful simulated checkout
+            cart = [];
+            updateCart();
+            closeCheckoutModal();
+        }
+
+        // --- E-commerce Logic ---
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showMessage('Item Added', `Quantity of **${name}** increased to x${existingItem.quantity}.`);
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+                showMessage('Item Added', `**${name}** added to your basket.`);
+            }
+
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartList = document.getElementById('cart-items');
+            let totalPriceDisplay = document.getElementById('total-price');
+
+            cartList.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                let li = document.createElement('li');
+                li.style.color = 'var(--muted)';
+                li.style.fontSize = '0.875rem';
+                li.style.padding = '0.5rem';
+                li.style.textAlign = 'center';
+                li.textContent = "Your basket is empty.";
+                cartList.appendChild(li);
+            } else {
+                cart.forEach((item, index) => {
+                    const subtotal = item.price * item.quantity;
+                    total += subtotal;
+
+                    let li = document.createElement('li');
+                    li.classList.add('cart-item');
+                    li.innerHTML = `
+                        <div style="flex: 1; min-width: 0; padding-right: 0.5rem;">
+                            <span style="display: block; font-weight: 600;">${item.name} </span>
+                            <span style="font-size: 0.875rem; color: var(--muted);">₱${item.price.toLocaleString()} x ${item.quantity}</span>
+                        </div>
+                        <div style="text-align: right; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="font-weight: bold; color: var(--success-color);">₱${subtotal.toLocaleString()}</span>
+                            <button class="remove-item"
+                                    onclick="removeItem(${index})">
+                                &times;
+                            </button>
+                        </div>
+                    `;
+                    cartList.appendChild(li);
+                });
+            }
+
+            totalPriceDisplay.textContent = total.toLocaleString();
+        }
+
+        function removeItem(index) {
+            const removedItemName = cart[index].name;
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                showMessage('Item Updated', `Quantity of **${removedItemName}** reduced. Current quantity: ${cart[index].quantity}.`);
+            } else {
+                cart.splice(index, 1);
+                showMessage('Item Removed', `**${removedItemName}** was completely removed from the basket.`);
+            }
+
+            updateCart();
+        }
+
+        // Initialize display on load
+        window.onload = function() {
+            updateCart();
+            updateAuthUI(); // Initialize auth buttons on load
+        };
+    </script>
+</body>
+</html>
